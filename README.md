@@ -32,7 +32,7 @@ alpha=np.zeros((len(observationseq),len(prior_probs)))
 alpha[0,:]=prior_probs*emission_probs[:,observationseq[0]]
 for i in range(1,len(observationseq)):
     for j in range(len(prior_probs)):
-        alpha[i,j]=emission_probs[j,observationseq[i]]*np.sum(alpha[i-1:]*transition_probs[:,j])
+        alpha[i,j]=emission_probs[j,observationseq[i]]*np.sum(alpha[i-1,:]*transition_probs[:,j])
 print(alpha)
 max_likelihood_seq=[]
 for i in range(len(observationseq)):
@@ -48,7 +48,13 @@ print(max_likelihood_seq)
 ```
 
 ## Output:
-<img width="396" height="120" alt="image" src="https://github.com/user-attachments/assets/233d8c98-dab4-4fc6-b751-acec32bd9b0a" />
+```
+[[0.05       0.04       0.32      ]
+ [0.0369     0.0714     0.05      ]
+ [0.004701   0.01614    0.056752  ]
+ [0.00792585 0.01299834 0.00942452]]
+['Sunny', 'Cloudy', 'Sunny', 'Cloudy']
+```
 
 
 ## Result:
